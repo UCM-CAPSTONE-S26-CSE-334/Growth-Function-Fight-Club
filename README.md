@@ -1,8 +1,8 @@
 <div align="center">
 
-# Project Title
+# Growth Function Fight Club
 
-Project Description
+This is a game I made for players to learn about growth functions in a fun way. I made this game almost entirely with Ai, more specifically a mix of pro and free searches with Perplexity using the GPT-5.1 model. I also used deepai.org for the character images combined with remove.bg to remove the background from those characters. For the music I used pixabay.com for free sounds I picked.
 
 </div>
 
@@ -17,16 +17,19 @@ List main objectives, problems you aim to solve.
 
 ### Features
 
-- [x] Feature 1
-- [x] Feature 2
-- [ ] Feature 3
+- [x] Growth Functions
+- [x] Character Models
+- [X] gGame Win/Loss
+- [X] Betting
+- [X] Graphs
+- [X] Tug of War Adjacent Display
+- [X] Fun Immersive Sounds
+- [X] Ai Helper
 
 ### Software Stack / Technologies Used
 
-- Language: ...
-- Framework: ...
-- Database: ...
-- etc...
+- Frontend: javascript/html/css
+- Backend: Node.js/Express.js/OpenRouter
 
 ## Quickstart
 
