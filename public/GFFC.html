@@ -1,1292 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growth Function Fight Club</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Growth Function Fight Club</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- MathJax for professional math rendering -->
-    <script>
-        window.MathJax = {
-            tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
-            svg: { fontCache: 'global' }
-        };
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" defer></script>
+        <link rel="stylesheet" href="GFFC.css">
 
-    <style>
-        :root {
-            --gold: #c9a84c;
-            --gold-bright: #f5d078;
-            --gold-dim: #7a6130;
-            --blood: #c0392b;
-            --blood-bright: #e74c3c;
-            --teal: #1abc9c;
-            --teal-bright: #4ecdc4;
-            --bg-deep: #0a0a0f;
-            --bg-mid: #10101a;
-            --bg-panel: #13131e;
-            --bg-card: #1a1a28;
-            --border: rgba(201,168,76,0.25);
-            --border-bright: rgba(201,168,76,0.6);
-            --text: #e8e0d0;
-            --text-dim: #8a8070;
-            --glow-gold: 0 0 18px rgba(201,168,76,0.45);
-            --glow-teal: 0 0 18px rgba(78,205,196,0.4);
-            --glow-blood: 0 0 18px rgba(192,57,43,0.4);
-        }
+        <script>
+            window.MathJax = {
+                tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+                svg: { fontCache: 'global' }
+            };
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" defer></script>
+    </head>
+    <body>
+        <div class="container">
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+            <!-- HEADER -->
+            <div class="header">
+                <h1>Growth Function Fight Club</h1>
+                <div class="subtitle">Asymptotic Arena · Grand Tournament</div>
+            </div>
 
-        body {
-            font-family: 'Rajdhani', sans-serif;
-            background-color: var(--bg-deep);
-            background-image:
-                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 70%),
-                repeating-linear-gradient(
-                    0deg,
-                    transparent,
-                    transparent 40px,
-                    rgba(201,168,76,0.02) 40px,
-                    rgba(201,168,76,0.02) 41px
-                ),
-                repeating-linear-gradient(
-                    90deg,
-                    transparent,
-                    transparent 40px,
-                    rgba(201,168,76,0.02) 40px,
-                    rgba(201,168,76,0.02) 41px
-                );
-            color: var(--text);
-            min-height: 100vh;
-            padding: 16px 12px 32px;
-        }
+            <!-- CURRENCY -->
+            <div id="currencyDisplay" class="currency-bar">
+                <span class="currency-coin">⚜️</span>
+                <span class="currency-label">Treasury</span>
+                <span class="currency-amount" id="currency">500</span>
+                <span class="currency-label">gold</span>
+            </div>
 
-        .container {
-            max-width: 1020px;
-            margin: 0 auto;
-        }
+            <!-- MAIN GAME SCREEN -->
+            <div id="gameScreen">
+                <div class="top-layout">
 
-        /* ── HEADER ── */
-        .header {
-            text-align: center;
-            margin-bottom: 18px;
-            position: relative;
-        }
-        .header::before, .header::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            width: 22%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold));
-        }
-        .header::before { left: 0; }
-        .header::after { right: 0; background: linear-gradient(90deg, var(--gold), transparent); }
+                    <!-- TOP-LEFT: Combatants -->
+                    <div class="panel">
+                        <div class="panel-title">⚔ Combatants</div>
+                        <div class="panel-body">
+                            <div class="stats-grid">
+                                <!-- Left fighter -->
+                                <div id="char1" class="character">
+                                    <div id="char1Model" class="model">
+                                        <img id="char1Img" src="" alt="">
+                                    </div>
+                                    <div class="class-label" id="char1Class">Warrior</div>
+                                    <div class="stat-row hp">
+                                        <span class="stat-key">HP</span>
+                                        <span class="stat-formula" id="health1"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="health1Current">—</span></div>
+                                    <div class="stat-row atk">
+                                        <span class="stat-key">ATK</span>
+                                        <span class="stat-formula" id="attack1"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="attack1Current">—</span></div>
+                                </div>
 
-        h1 {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: var(--gold-bright);
-            text-shadow: 0 0 30px rgba(201,168,76,0.7), 0 2px 0 rgba(0,0,0,0.8);
-            line-height: 1.2;
-        }
-        .subtitle {
-            font-family: 'Cinzel', serif;
-            font-size: 10px;
-            letter-spacing: 6px;
-            color: var(--gold-dim);
-            text-transform: uppercase;
-            margin-top: 3px;
-        }
+                                <div class="vs-divider">VS</div>
 
-        /* ── CURRENCY BAR ── */
-        .currency-bar {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: linear-gradient(90deg, transparent, rgba(201,168,76,0.08), transparent);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 7px 0;
-            margin-bottom: 16px;
-        }
-        .currency-label {
-            font-family: 'Cinzel', serif;
-            font-size: 11px;
-            letter-spacing: 3px;
-            color: var(--gold-dim);
-            text-transform: uppercase;
-        }
-        .currency-amount {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 22px;
-            color: var(--gold-bright);
-            text-shadow: var(--glow-gold);
-        }
-        .currency-coin { font-size: 18px; }
+                                <!-- Right fighter -->
+                                <div id="char2" class="character">
+                                    <div id="char2Model" class="model">
+                                        <img id="char2Img" src="" alt="">
+                                    </div>
+                                    <div class="class-label" id="char2Class">Mage</div>
+                                    <div class="stat-row hp">
+                                        <span class="stat-key">HP</span>
+                                        <span class="stat-formula" id="health2"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="health2Current">—</span></div>
+                                    <div class="stat-row atk">
+                                        <span class="stat-key">ATK</span>
+                                        <span class="stat-formula" id="attack2"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="attack2Current">—</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-        /* ── LAYOUT ── */
-        .top-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: auto 220px;
-            gap: 14px;
-            align-items: stretch;
-        }
+                    <!-- TOP-RIGHT: Battle Simulation -->
+                    <div class="panel">
+                        <div class="panel-title">📊 Battle Simulation</div>
+                        <div class="panel-body" id="simulationPanelBody">
+                            <div id="nDisplay">n : 0 / 1,000,000,000</div>
+                            <div class="bar-wrapper">
+                                <div class="bar-container">
+                                    <div id="warriorBar" class="bar-fill" style="width:50%;"></div>
+                                    <div id="leftModelOverBar" class="bar-model">
+                                        <img id="leftModelOverImg" src="" alt="">
+                                    </div>
+                                    <div id="rightModelOverBar" class="bar-model">
+                                        <img id="rightModelOverImg" src="" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bar-labels">
+                                <span id="leftLabel">⬅ Left winning</span>
+                                <span id="rightLabel">Right winning ➡</span>
+                            </div>
+                            <div class="current-stats-row">
+                                <div>
+                                    <span class="stat-head">Left Power</span>
+                                    HP: <span id="leftHealthNow">—</span><br>
+                                    ATK: <span id="leftAttackNow">—</span>
+                                </div>
+                                <div style="text-align:right;">
+                                    <span class="stat-head" style="text-align:right; display:block;">Right Power</span>
+                                    HP: <span id="rightHealthNow">—</span><br>
+                                    ATK: <span id="rightAttackNow">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-        /* ── PANEL ── */
-        .panel {
-            background: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .panel::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
-            pointer-events: none;
-        }
-        .panel-title {
-            font-family: 'Cinzel', serif;
-            font-size: 9px;
-            letter-spacing: 4px;
-            color: var(--gold-dim);
-            text-transform: uppercase;
-            padding: 7px 12px 5px;
-            border-bottom: 1px solid var(--border);
-            background: rgba(0,0,0,0.3);
-        }
-        .panel-body { padding: 12px 14px; flex: 1; }
+                    <!-- BOTTOM-LEFT: Wager -->
+                    <div class="panel">
+                        <div class="panel-title">💰 Place Your Wager</div>
+                        <div class="bet-panel-body">
+                            <div class="bet-row">
+                                <span class="bet-label">Stake:</span>
+                                <div class="bet-row-inner">
+                                    <input type="number" id="betAmount" min="100" max="500" value="100">
+                                    <div class="quick-btns">
+                                        <button class="btn-secondary" type="button" onclick="setBetMin()">Min</button>
+                                        <button class="btn-secondary" type="button" onclick="setBetMax()">Max</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bet-action-row">
+                                <button class="btn-left" id="betWarriorBtn" onclick="gamble('left')">
+                                    ◀ Bet Left
+                                </button>
+                                <button class="btn-right" id="betMageBtn" onclick="gamble('right')">
+                                    Bet Right ▶
+                                </button>
+                            </div>
+                        </div>
+                    </div>
 
-        /* ── COMBATANTS ── */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 8px;
-            align-items: center;
-        }
-        .vs-divider {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 16px;
-            font-weight: 900;
-            color: var(--blood-bright);
-            text-shadow: var(--glow-blood);
-            text-align: center;
-        }
+                    <!-- BOTTOM-RIGHT: Growth Curves -->
+                    <div class="panel" id="graphArea">
+                        <div class="panel-title">📈 Growth Curves</div>
+                        <div class="panel-body graph-panel-body">
+                            <canvas id="graphCanvas" width="800" height="160"></canvas>
+                            <div class="graph-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#4ecdc4;"></div>
+                                    <span>Left Health</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#ff6b6b;"></div>
+                                    <span>Right Health</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#1dd1a1;"></div>
+                                    <span>Left Attack</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#ff9f43;"></div>
+                                    <span>Right Attack</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-        .character {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 14px 10px;
-            text-align: center;
-            position: relative;
-            transition: border-color 0.3s;
-        }
-        .character:first-child { border-left: 2px solid var(--teal); }
-        .character:last-child  { border-right: 2px solid var(--blood); }
+                </div>
 
-        .model {
-            width: 64px;
-            height: 64px;
-            border-radius: 6px;
-            margin: 0 auto 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: bold;
-            color: #fff;
-            overflow: hidden;
-            border: 2px solid var(--border);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.6);
-        }
-        .model img { width: 100%; height: 100%; object-fit: cover; }
-
-        .class-label {
-            font-family: 'Cinzel', serif;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        .stat-row {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 4px;
-            margin: 5px 0;
-            padding: 5px 6px;
-            background: rgba(0,0,0,0.25);
-            border-radius: 3px;
-        }
-        .stat-key {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-dim);
-        }
-        .stat-formula {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text);
-        }
-        .stat-row.hp .stat-formula  { color: var(--teal-bright); }
-        .stat-row.atk .stat-formula { color: #ff9f43; }
-
-        .current-value {
-            font-size: 9px;
-            color: var(--text-dim);
-            font-family: 'Rajdhani', sans-serif;
-            letter-spacing: 1px;
-            margin-top: 1px;
-        }
-        .current-value span { color: var(--gold); }
-
-        /* ── BET PANEL ── */
-        .bet-panel { }
-        .bet-panel-body {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-evenly;
-            flex: 1;
-            padding: 12px 14px;
-            gap: 10px;
-        }
-        .bet-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: nowrap;
-        }
-        .bet-row-inner {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex: 1;
-            justify-content: center;
-        }
-        .bet-label {
-            font-family: 'Cinzel', serif;
-            font-size: 10px;
-            letter-spacing: 2px;
-            color: var(--gold-dim);
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-        input[type="number"] {
-            background: rgba(0,0,0,0.5);
-            border: 1px solid var(--border-bright);
-            color: var(--gold-bright);
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 16px;
-            padding: 5px 8px;
-            border-radius: 4px;
-            width: 100%;
-            flex: 1;
-            min-width: 80px;
-            text-align: center;
-            outline: none;
-        }
-        input[type="number"]:focus { border-color: var(--gold); box-shadow: var(--glow-gold); }
-        input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
-
-        .quick-btns { display: flex; gap: 6px; }
-
-        button {
-            font-family: 'Cinzel', serif;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            border: none;
-            border-radius: 4px;
-            padding: 7px 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        button::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(255,255,255,0);
-            transition: background 0.15s;
-        }
-        button:hover::after { background: rgba(255,255,255,0.1); }
-        button:disabled { opacity: 0.35; cursor: not-allowed; }
-        button:disabled::after { display: none; }
-
-        .btn-secondary {
-            background: rgba(201,168,76,0.12);
-            color: var(--gold);
-            border: 1px solid var(--border);
-        }
-        .btn-secondary:hover:not(:disabled) { border-color: var(--gold); box-shadow: var(--glow-gold); }
-
-        .bet-action-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .btn-left {
-            background: linear-gradient(135deg, #0d3d3a, #1a5c57);
-            color: var(--teal-bright);
-            border: 1px solid rgba(78,205,196,0.4);
-            padding: 14px 10px;
-            font-size: 12px;
-        }
-        .btn-left:hover:not(:disabled) {
-            background: linear-gradient(135deg, #1a5c57, #22756e);
-            box-shadow: 0 0 20px rgba(78,205,196,0.35);
-            transform: translateY(-1px);
-        }
-        .btn-right {
-            background: linear-gradient(135deg, #3d0d0d, #5c1a1a);
-            color: #ff6b6b;
-            border: 1px solid rgba(192,57,43,0.4);
-            padding: 14px 10px;
-            font-size: 12px;
-        }
-        .btn-right:hover:not(:disabled) {
-            background: linear-gradient(135deg, #5c1a1a, #752222);
-            box-shadow: 0 0 20px rgba(192,57,43,0.35);
-            transform: translateY(-1px);
-        }
-
-        /* ── HOW TO PLAY ── */
-        #howToPlay {
-            font-size: 12px;
-            line-height: 1.6;
-            color: var(--text-dim);
-            margin-top: 10px;
-        }
-        #howToPlay strong {
-            font-family: 'Cinzel', serif;
-            color: var(--gold);
-            letter-spacing: 1px;
-            display: block;
-            margin-bottom: 3px;
-        }
-
-        /* ── SIMULATION AREA ── */
-        #simulationPanelBody {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        #nDisplay {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-align: center;
-            color: var(--gold-dim);
-            text-transform: uppercase;
-            margin-bottom: 0;
-        }
-
-        .bar-wrapper { position: relative; margin: 0; }
-        .bar-container {
-            position: relative;
-            width: 100%;
-            height: 32px;
-            background: rgba(0,0,0,0.5);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-        .bar-fill {
-            height: 100%;
-            transition: width 0.12s ease;
-            background: linear-gradient(90deg, var(--teal), #2980b9, var(--blood-bright));
-            position: relative;
-        }
-        .bar-fill::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(0deg, rgba(0,0,0,0.25), rgba(255,255,255,0.08));
-        }
-
-        .bar-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 10px;
-            font-family: 'Cinzel', serif;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-            margin-top: 4px;
-        }
-
-        .bar-model {
-            position: absolute;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            color: #fff;
-            pointer-events: none;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.7);
-            z-index: 2;
-        }
-        .bar-model img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        #leftModelOverBar  { background: rgba(30,80,76,0.95); left: 25%; }
-        #rightModelOverBar { background: rgba(80,30,30,0.95); left: 75%; }
-
-        .current-stats-row {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 0;
-        }
-        .current-stats-row > div {
-            width: 48%;
-            background: rgba(0,0,0,0.3);
-            border-radius: 4px;
-            padding: 5px 7px;
-            font-size: 11px;
-            font-family: 'Rajdhani', sans-serif;
-            line-height: 1.7;
-        }
-        .current-stats-row .stat-head {
-            font-family: 'Cinzel', serif;
-            font-size: 9px;
-            letter-spacing: 2px;
-            color: var(--gold-dim);
-            display: block;
-            margin-bottom: 1px;
-        }
-
-        /* ── GRAPH ── */
-        #graphArea { }
-        .graph-panel-body {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        #graphCanvas {
-            background: rgba(0,0,0,0.5);
-            border-radius: 4px;
-            width: 100%;
-            height: 130px;
-            display: block;
-            border: 1px solid var(--border);
-        }
-        .graph-legend {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2px 10px;
-            margin-top: 5px;
-            font-size: 10px;
-            font-family: 'Rajdhani', sans-serif;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-        }
-        .legend-item { display: flex; align-items: center; gap: 5px; }
-        .legend-color {
-            width: 10px; height: 10px;
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-
-        /* ── BATTLE HISTORY ── */
-        #battleHistory {
-            margin-top: 14px;
-            max-height: 380px;
-            overflow-y: auto;
-            scrollbar-width: thin;
-            scrollbar-color: var(--gold-dim) transparent;
-        }
-        #battleHistory::-webkit-scrollbar { width: 4px; }
-        #battleHistory::-webkit-scrollbar-track { background: transparent; }
-        #battleHistory::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
-
-        .battle-result {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--gold-dim);
-            padding: 10px 12px;
-            border-radius: 4px;
-            margin-bottom: 8px;
-            font-size: 12px;
-            font-family: 'Rajdhani', sans-serif;
-            line-height: 1.7;
-            animation: slideIn 0.3s ease;
-        }
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-8px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .battle-result strong {
-            font-family: 'Cinzel', serif;
-            font-size: 10px;
-            letter-spacing: 2px;
-            color: var(--gold);
-        }
-        .battle-result img {
-            margin-top: 6px;
-            width: 100%;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-        }
-        .battle-result .why-btn {
-            background: rgba(201,168,76,0.08);
-            color: var(--gold-dim);
-            border: 1px solid var(--border);
-            font-size: 10px;
-            padding: 4px 10px;
-            margin-top: 6px;
-        }
-        .battle-result .why-btn:hover:not(:disabled) {
-            color: var(--gold);
-            border-color: var(--gold-dim);
-        }
-        .battle-result .ai-text {
-            margin-top: 5px;
-            font-size: 11px;
-            color: var(--text-dim);
-            background: rgba(0,0,0,0.3);
-            border-radius: 3px;
-            padding: 6px 8px;
-            line-height: 1.6;
-        }
-
-        /* ── GAME OVER / WIN ── */
-        .game-over, .game-won {
-            text-align: center;
-            padding: 40px 20px;
-        }
-        .game-over .headline {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 28px;
-            color: var(--blood-bright);
-            text-shadow: var(--glow-blood);
-            margin-bottom: 10px;
-        }
-        .game-won .headline {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 28px;
-            color: var(--gold-bright);
-            text-shadow: var(--glow-gold);
-            margin-bottom: 10px;
-        }
-        .end-message {
-            font-family: 'Cinzel', serif;
-            font-size: 13px;
-            letter-spacing: 2px;
-            color: var(--text-dim);
-            margin-bottom: 20px;
-        }
-        .btn-restart {
-            background: linear-gradient(135deg, #2a1f00, #4a3800);
-            color: var(--gold-bright);
-            border: 1px solid var(--gold-dim);
-            font-size: 13px;
-            padding: 12px 28px;
-        }
-        .btn-restart:hover {
-            background: linear-gradient(135deg, #4a3800, #6a5500);
-            box-shadow: var(--glow-gold);
-            transform: translateY(-2px);
-        }
-
-        .hidden { display: none; }
-
-        /* ── SECTION DIVIDER ── */
-        .section-divider {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 12px 0;
-            color: var(--gold-dim);
-        }
-        .section-divider::before, .section-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border));
-        }
-        .section-divider::after { background: linear-gradient(90deg, var(--border), transparent); }
-        .section-divider span {
-            font-family: 'Cinzel', serif;
-            font-size: 9px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        /* Responsive */
-        @media (max-width: 680px) {
-            .top-layout { grid-template-columns: 1fr; }
-            h1 { font-size: 16px; }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-
-        <!-- HEADER -->
-        <div class="header">
-            <h1>Growth Function Fight Club</h1>
-            <div class="subtitle">Asymptotic Arena · Grand Tournament</div>
-        </div>
-
-        <!-- CURRENCY -->
-        <div id="currencyDisplay" class="currency-bar">
-            <span class="currency-coin">⚜️</span>
-            <span class="currency-label">Treasury</span>
-            <span class="currency-amount" id="currency">500</span>
-            <span class="currency-label">gold</span>
-        </div>
-
-        <!-- MAIN GAME SCREEN -->
-        <div id="gameScreen">
-            <div class="top-layout">
-
-                <!-- TOP-LEFT: Combatants -->
-                <div class="panel">
-                    <div class="panel-title">⚔ Combatants</div>
+                <!-- FULL-WIDTH: Rules of Combat -->
+                <div class="panel" style="margin-top:14px;">
+                    <div class="panel-title">📜 Rules of Combat</div>
                     <div class="panel-body">
-                        <div class="stats-grid">
-                            <!-- Left fighter -->
-                            <div id="char1" class="character">
-                                <div id="char1Model" class="model">
-                                    <img id="char1Img" src="" alt="">
-                                </div>
-                                <div class="class-label" id="char1Class">Warrior</div>
-                                <div class="stat-row hp">
-                                    <span class="stat-key">HP</span>
-                                    <span class="stat-formula" id="health1"></span>
-                                </div>
-                                <div class="current-value">n=∞ → <span id="health1Current">—</span></div>
-                                <div class="stat-row atk">
-                                    <span class="stat-key">ATK</span>
-                                    <span class="stat-formula" id="attack1"></span>
-                                </div>
-                                <div class="current-value">n=∞ → <span id="attack1Current">—</span></div>
-                            </div>
-
-                            <div class="vs-divider">VS</div>
-
-                            <!-- Right fighter -->
-                            <div id="char2" class="character">
-                                <div id="char2Model" class="model">
-                                    <img id="char2Img" src="" alt="">
-                                </div>
-                                <div class="class-label" id="char2Class">Mage</div>
-                                <div class="stat-row hp">
-                                    <span class="stat-key">HP</span>
-                                    <span class="stat-formula" id="health2"></span>
-                                </div>
-                                <div class="current-value">n=∞ → <span id="health2Current">—</span></div>
-                                <div class="stat-row atk">
-                                    <span class="stat-key">ATK</span>
-                                    <span class="stat-formula" id="attack2"></span>
-                                </div>
-                                <div class="current-value">n=∞ → <span id="attack2Current">—</span></div>
-                            </div>
+                        <div id="howToPlay">
+                            <strong>How to play</strong>
+                            Each fighter's health and attack are growth functions of n. As n grows to a huge hidden value, some functions dominate. For each battle, both sides' health and attack are computed at large n, then we simulate how many attacks each side needs to defeat the other. The winner needs fewer attacks to slay their opponent (extra damage breaks ties). Bet on the side whose growth functions will be larger at very large n.
                         </div>
                     </div>
                 </div>
 
-                <!-- TOP-RIGHT: Battle Simulation -->
-                <div class="panel">
-                    <div class="panel-title">📊 Battle Simulation</div>
-                    <div class="panel-body" id="simulationPanelBody">
-                        <div id="nDisplay">n : 0 / 1,000,000,000</div>
-                        <div class="bar-wrapper">
-                            <div class="bar-container">
-                                <div id="warriorBar" class="bar-fill" style="width:50%;"></div>
-                                <div id="leftModelOverBar" class="bar-model">
-                                    <img id="leftModelOverImg" src="" alt="">
-                                </div>
-                                <div id="rightModelOverBar" class="bar-model">
-                                    <img id="rightModelOverImg" src="" alt="">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bar-labels">
-                            <span id="leftLabel">⬅ Left winning</span>
-                            <span id="rightLabel">Right winning ➡</span>
-                        </div>
-                        <div class="current-stats-row">
-                            <div>
-                                <span class="stat-head">Left Power</span>
-                                HP: <span id="leftHealthNow">—</span><br>
-                                ATK: <span id="leftAttackNow">—</span>
-                            </div>
-                            <div style="text-align:right;">
-                                <span class="stat-head" style="text-align:right; display:block;">Right Power</span>
-                                HP: <span id="rightHealthNow">—</span><br>
-                                ATK: <span id="rightAttackNow">—</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BOTTOM-LEFT: Wager -->
-                <div class="panel">
-                    <div class="panel-title">💰 Place Your Wager</div>
-                    <div class="bet-panel-body">
-                        <div class="bet-row">
-                            <span class="bet-label">Stake:</span>
-                            <div class="bet-row-inner">
-                                <input type="number" id="betAmount" min="100" max="500" value="100">
-                                <div class="quick-btns">
-                                    <button class="btn-secondary" type="button" onclick="setBetMin()">Min</button>
-                                    <button class="btn-secondary" type="button" onclick="setBetMax()">Max</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bet-action-row">
-                            <button class="btn-left" id="betWarriorBtn" onclick="gamble('left')">
-                                ◀ Bet Left
-                            </button>
-                            <button class="btn-right" id="betMageBtn" onclick="gamble('right')">
-                                Bet Right ▶
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BOTTOM-RIGHT: Growth Curves -->
-                <div class="panel" id="graphArea">
-                    <div class="panel-title">📈 Growth Curves</div>
-                    <div class="panel-body graph-panel-body">
-                        <canvas id="graphCanvas" width="800" height="160"></canvas>
-                        <div class="graph-legend">
-                            <div class="legend-item">
-                                <div class="legend-color" style="background:#4ecdc4;"></div>
-                                <span>Left Health</span>
-                            </div>
-                            <div class="legend-item">
-                                <div class="legend-color" style="background:#ff6b6b;"></div>
-                                <span>Right Health</span>
-                            </div>
-                            <div class="legend-item">
-                                <div class="legend-color" style="background:#1dd1a1;"></div>
-                                <span>Left Attack</span>
-                            </div>
-                            <div class="legend-item">
-                                <div class="legend-color" style="background:#ff9f43;"></div>
-                                <span>Right Attack</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                <!-- BATTLE HISTORY -->
+                <div class="section-divider"><span>Battle Chronicle</span></div>
+                <div id="battleHistory"></div>
             </div>
 
-            <!-- FULL-WIDTH: Rules of Combat -->
-            <div class="panel" style="margin-top:14px;">
-                <div class="panel-title">📜 Rules of Combat</div>
-                <div class="panel-body">
-                    <div id="howToPlay">
-                        <strong>How to play</strong>
-                        Each fighter's health and attack are growth functions of n. As n grows to a huge hidden value, some functions dominate. For each battle, both sides' health and attack are computed at large n, then we simulate how many attacks each side needs to defeat the other. The winner needs fewer attacks to slay their opponent (extra damage breaks ties). Bet on the side whose growth functions will be larger at very large n.
-                    </div>
-                </div>
+            <!-- GAME OVER -->
+            <div id="gameOver" class="hidden game-over">
+                <div class="headline">💀 Defeated 💀</div>
+                <p class="end-message">Your treasury is empty. The arena claims another soul.</p>
+                <button class="btn-restart" onclick="restartGame()">⚔ Return to Arena</button>
             </div>
 
-            <!-- BATTLE HISTORY -->
-            <div class="section-divider"><span>Battle Chronicle</span></div>
-            <div id="battleHistory"></div>
+            <!-- GAME WON -->
+            <div id="gameWon" class="hidden game-won">
+                <div class="headline">👑 Champion 👑</div>
+                <p class="end-message">You have mastered the asymptotic arts. Glory is yours.</p>
+                <button class="btn-restart" onclick="restartGame()">⚔ Claim Another Victory</button>
+            </div>
         </div>
 
-        <!-- GAME OVER -->
-        <div id="gameOver" class="hidden game-over">
-            <div class="headline">💀 Defeated 💀</div>
-            <p class="end-message">Your treasury is empty. The arena claims another soul.</p>
-            <button class="btn-restart" onclick="restartGame()">⚔ Return to Arena</button>
-        </div>
+        <!-- Sound effects -->
+        <audio id="betSound" src="sounds/betSound.mp3" preload="auto"></audio>
+        <audio id="winSound" src="sounds/winSound.mp3" preload="auto"></audio>
+        <audio id="loseSound" src="sounds/loseSound.mp3" preload="auto"></audio>
+        <audio id="gameWinSound" src="sounds/gameWinSound.mp3" preload="auto"></audio>
+        <audio id="gameOverSound" src="sounds/gameOverSound.mp3" preload="auto"></audio>
+        <audio id="fightLoop" src="sounds/fightLoop.mp3" preload="auto" loop></audio>
+        <audio id="thinkingLoop" src="sounds/thinkingLoop.mp3" preload="auto" loop></audio>
 
-        <!-- GAME WON -->
-        <div id="gameWon" class="hidden game-won">
-            <div class="headline">👑 Champion 👑</div>
-            <p class="end-message">You have mastered the asymptotic arts. Glory is yours.</p>
-            <button class="btn-restart" onclick="restartGame()">⚔ Claim Another Victory</button>
-        </div>
-    </div>
-
-    <!-- Sound effects -->
-    <audio id="betSound" src="sounds/betSound.mp3" preload="auto"></audio>
-    <audio id="winSound" src="sounds/winSound.mp3" preload="auto"></audio>
-    <audio id="loseSound" src="sounds/loseSound.mp3" preload="auto"></audio>
-    <audio id="gameWinSound" src="sounds/gameWinSound.mp3" preload="auto"></audio>
-    <audio id="gameOverSound" src="sounds/gameOverSound.mp3" preload="auto"></audio>
-    <audio id="fightLoop" src="sounds/fightLoop.mp3" preload="auto" loop></audio>
-    <audio id="thinkingLoop" src="sounds/thinkingLoop.mp3" preload="auto" loop></audio>
-
-    <script>
-        let playerCurrency = 500;
-        let battleCount = 0;
-        let currentBattle = null;
-        let isSimulating = false;
-
-        const HIDDEN_N = 1_000_000_000;
-        const SIM_STEPS = 160;
-        const STEP_DELAY_MS = 40;
-
-        const characterClasses = [
-            { name: "Warrior",    initial: "W", color: "#e74c3c" },
-            { name: "Mage",       initial: "M", color: "#9b59b6" },
-            { name: "Rogue",      initial: "R", color: "#16a085" },
-            { name: "Paladin",    initial: "P", color: "#f1c40f" },
-            { name: "Archer",     initial: "A", color: "#27ae60" },
-            { name: "Necromancer",initial: "N", color: "#2c3e50" },
-            { name: "Monk",       initial: "K", color: "#f39c12" },
-            { name: "Berserker",  initial: "B", color: "#c0392b" },
-            { name: "Ranger",     initial: "G", color: "#2ecc71" },
-            { name: "Assassin",   initial: "S", color: "#34495e" }
-        ];
-
-        const growthFormulas = [
-            "n","2n","3n","n^2","2n^2","n^3","0.5n^2",
-            "sqrt(n)","log(n)","n log(n)",
-            "1000","500","2000",
-            "1/n","1/sqrt(n)","1/log(n)",
-            "500 + n^2","500 + n^3",
-            "1000 + n","1000 + 2n",
-            "0.1n^3","0.01n^3",
-            "2^((log2 n))","2^(log2 n * 1.2)",
-            "n^2.5"
-        ];
-
-        const formulaDisplayMap = {
-            "n": "\\(n\\)",
-            "2n": "\\(2n\\)",
-            "3n": "\\(3n\\)",
-            "n^2": "\\(n^2\\)",
-            "2n^2": "\\(2n^2\\)",
-            "n^3": "\\(n^3\\)",
-            "0.5n^2": "\\(0.5\\,n^2\\)",
-            "sqrt(n)": "\\(\\sqrt{n}\\)",
-            "log(n)": "\\(\\log n\\)",
-            "n log(n)": "\\(n\\log n\\)",
-            "1000": "\\(1000\\)",
-            "500": "\\(500\\)",
-            "2000": "\\(2000\\)",
-            "1/n": "\\(1/n\\)",
-            "1/sqrt(n)": "\\(1/\\sqrt{n}\\)",
-            "1/log(n)": "\\(1/\\log n\\)",
-            "500 + n^2": "\\(500 + n^2\\)",
-            "500 + n^3": "\\(500 + n^3\\)",
-            "1000 + n": "\\(1000 + n\\)",
-            "1000 + 2n": "\\(1000 + 2n\\)",
-            "0.1n^3": "\\(0.1\\,n^3\\)",
-            "0.01n^3": "\\(0.01\\,n^3\\)",
-            "2^((log2 n))": "\\(2^{\\log_2 n}\\)",
-            "2^(log2 n * 1.2)": "\\(2^{1.2\\,\\log_2 n}\\)",
-            "n^2.5": "\\(n^{2.5}\\)"
-        };
-
-        function log2(x) { return Math.log(x) / Math.log(2); }
-
-        function getStatValue(formula, n) {
-            const safeN = n <= 1 ? 2 : n;
-            switch (formula) {
-                case "n": return n;
-                case "2n": return 2 * n;
-                case "3n": return 3 * n;
-                case "n^2": return n * n;
-                case "2n^2": return 2 * n * n;
-                case "n^3": return n * n * n;
-                case "0.5n^2": return 0.5 * n * n;
-                case "sqrt(n)": return Math.sqrt(n);
-                case "log(n)": return Math.log(safeN);
-                case "n log(n)": return n * Math.log(safeN);
-                case "1000": return 1000;
-                case "500": return 500;
-                case "2000": return 2000;
-                case "1/n": return 1 / safeN;
-                case "1/sqrt(n)": return 1 / Math.sqrt(safeN);
-                case "1/log(n)": return 1 / Math.log(safeN);
-                case "500 + n^2": return 500 + n * n;
-                case "500 + n^3": return 500 + n * n * n;
-                case "1000 + n": return 1000 + n;
-                case "1000 + 2n": return 1000 + 2 * n;
-                case "0.1n^3": return 0.1 * n * n * n;
-                case "0.01n^3": return 0.01 * n * n * n;
-                case "2^((log2 n))": return Math.pow(2, log2(safeN));
-                case "2^(log2 n * 1.2)": return Math.pow(2, log2(safeN) * 1.2);
-                case "n^2.5": return Math.pow(n, 2.5);
-                default: return 500;
-            }
-        }
-
-        function randomFormula() {
-            return growthFormulas[Math.floor(Math.random() * growthFormulas.length)];
-        }
-        function randomClass() {
-            return characterClasses[Math.floor(Math.random() * characterClasses.length)];
-        }
-        function getModelImageForClass(className) {
-            const map = {
-                "Warrior":"imgs/warriorClass.png","Mage":"imgs/mageClass.png",
-                "Rogue":"imgs/rogueClass.png","Paladin":"imgs/paladinClass.png",
-                "Archer":"imgs/archerClass.png","Necromancer":"imgs/necromancerClass.png",
-                "Monk":"imgs/monkClass.png","Berserker":"imgs/berserkerClass.png",
-                "Ranger":"imgs/rangerClass.png","Assassin":"imgs/assassinClass.png"
-            };
-            return map[className] || "imgs/warriorClass.png";
-        }
-
-        function generateBattle() {
-            battleCount++;
-            const n = HIDDEN_N;
-            const leftClass = randomClass();
-            const rightClass = randomClass();
-            const hf1 = randomFormula(), af1 = randomFormula();
-            const hf2 = randomFormula(), af2 = randomFormula();
-            return {
-                left: {
-                    health: getStatValue(hf1, n), attack: getStatValue(af1, n),
-                    healthFormula: hf1, attackFormula: af1,
-                    className: leftClass.name, initial: leftClass.initial, color: leftClass.color
-                },
-                right: {
-                    health: getStatValue(hf2, n), attack: getStatValue(af2, n),
-                    healthFormula: hf2, attackFormula: af2,
-                    className: rightClass.name, initial: rightClass.initial, color: rightClass.color
-                },
-                battleNumber: battleCount
-            };
-        }
-
-        function simulateBattleAtN(left, right, n) {
-            const L = { health: getStatValue(left.healthFormula, n), attack: getStatValue(left.attackFormula, n) };
-            const R = { health: getStatValue(right.healthFormula, n), attack: getStatValue(right.attackFormula, n) };
-            const wAtkEff = L.attack <= 0 ? 1e-6 : L.attack;
-            const mAtkEff = R.attack <= 0 ? 1e-6 : R.attack;
-            const warriorAttacksToSlayMage = Math.ceil(R.health / wAtkEff);
-            const mageAttacksToSlayWarrior = Math.ceil(L.health / mAtkEff);
-            const finalMageHP = R.health - warriorAttacksToSlayMage * L.attack;
-            const finalWarriorHP = L.health - mageAttacksToSlayWarrior * R.attack;
-            let winner;
-            if (warriorAttacksToSlayMage < mageAttacksToSlayWarrior) winner = "left";
-            else if (mageAttacksToSlayWarrior < warriorAttacksToSlayMage) winner = "right";
-            else {
-                const mo = -finalMageHP, wo = -finalWarriorHP;
-                if (mo > wo) winner = "left";
-                else if (wo > mo) winner = "right";
-                else winner = Math.random() < 0.5 ? "left" : "right";
-            }
-            return { winner, warriorAttacksToSlayMage, mageAttacksToSlayWarrior, finalWarriorHP, finalMageHP, leftStats: L, rightStats: R };
-        }
-
-        function simulateBattleFinal(left, right) {
-            return simulateBattleAtN(left, right, HIDDEN_N);
-        }
-
-        let graphData = { nValues: [], leftHealth: [], rightHealth: [], leftAttack: [], rightAttack: [] };
-
-        function drawGraph() {
-            const canvas = document.getElementById('graphCanvas');
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width, h = canvas.height;
-            ctx.clearRect(0, 0, w, h);
-            if (graphData.nValues.length === 0) {
-                ctx.fillStyle = "#444";
-                ctx.font = "11px Rajdhani, sans-serif";
-                ctx.fillText("Awaiting battle simulation...", 14, h / 2);
-                return;
-            }
-            const padding = 28;
-            const innerW = w - 2 * padding, innerH = h - 2 * padding;
-            const maxVal = Math.max(...graphData.leftHealth, ...graphData.rightHealth, ...graphData.leftAttack, ...graphData.rightAttack, 1);
-            const maxN = graphData.nValues[graphData.nValues.length - 1] || 1;
-            const xForIndex = i => padding + (graphData.nValues[i] / maxN) * innerW;
-            const yForVal = v => padding + (1 - v / maxVal) * innerH;
-
-            // Grid lines
-            ctx.strokeStyle = "rgba(201,168,76,0.08)";
-            ctx.lineWidth = 1;
-            for (let i = 1; i <= 4; i++) {
-                const y = padding + (i / 4) * innerH;
-                ctx.beginPath(); ctx.moveTo(padding, y); ctx.lineTo(padding + innerW, y); ctx.stroke();
-            }
-
-            // Axes
-            ctx.strokeStyle = "rgba(201,168,76,0.3)";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(padding, padding);
-            ctx.lineTo(padding, padding + innerH);
-            ctx.lineTo(padding + innerW, padding + innerH);
-            ctx.stroke();
-
-            function drawSeries(values, color) {
-                ctx.strokeStyle = color;
-                ctx.lineWidth = 1.5;
-                ctx.shadowColor = color;
-                ctx.shadowBlur = 4;
-                ctx.beginPath();
-                for (let i = 0; i < values.length; i++) {
-                    const x = xForIndex(i), y = yForVal(values[i]);
-                    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-                }
-                ctx.stroke();
-                ctx.shadowBlur = 0;
-            }
-
-            drawSeries(graphData.leftHealth, "#4ecdc4");
-            drawSeries(graphData.rightHealth, "#ff6b6b");
-            drawSeries(graphData.leftAttack, "#1dd1a1");
-            drawSeries(graphData.rightAttack, "#ff9f43");
-        }
-
-        function renderFormulaSpan(spanId, formulaKey) {
-            const span = document.getElementById(spanId);
-            span.innerHTML = formulaDisplayMap[formulaKey] || formulaKey;
-        }
-        function typesetMath() {
-            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
-        }
-
-        function updateDisplay(battle) {
-            const setCharImg = (imgId, modelId, className) => {
-                const img = document.getElementById(imgId);
-                img.src = getModelImageForClass(className);
-                img.alt = className;
-                document.getElementById(modelId).style.background = "none";
-            };
-            setCharImg('char1Img', 'char1Model', battle.left.className);
-            setCharImg('char2Img', 'char2Model', battle.right.className);
-            document.getElementById('char1Class').textContent = battle.left.className;
-            document.getElementById('char2Class').textContent = battle.right.className;
-
-            renderFormulaSpan('health1', battle.left.healthFormula);
-            renderFormulaSpan('attack1', battle.left.attackFormula);
-            renderFormulaSpan('health2', battle.right.healthFormula);
-            renderFormulaSpan('attack2', battle.right.attackFormula);
-
-            ['health1Current','attack1Current','health2Current','attack2Current'].forEach(id => {
-                document.getElementById(id).textContent = '—';
-            });
-
-            document.getElementById('leftModelOverImg').src = getModelImageForClass(battle.left.className);
-            document.getElementById('rightModelOverImg').src = getModelImageForClass(battle.right.className);
-            document.getElementById('leftLabel').textContent = `⬅ ${battle.left.className} winning`;
-            document.getElementById('rightLabel').textContent = `${battle.right.className} winning ➡`;
-
-            document.getElementById('currency').textContent = playerCurrency.toLocaleString();
-            document.getElementById('betAmount').max = playerCurrency;
-            document.getElementById('nDisplay').textContent = 'n : 0 / 1,000,000,000';
-            document.getElementById('warriorBar').style.width = '50%';
-            ['leftHealthNow','leftAttackNow','rightHealthNow','rightAttackNow'].forEach(id => {
-                document.getElementById(id).textContent = '—';
-            });
-
-            graphData = { nValues: [], leftHealth: [], rightHealth: [], leftAttack: [], rightAttack: [] };
-            drawGraph();
-            typesetMath();
-        }
-
-        function addBattleResult(result, battleNum, leftClass, rightClass, graphDataUrl,
-            leftHealthFormula, leftAttackFormula, rightHealthFormula, rightAttackFormula, userBetSide) {
-            const history = document.getElementById('battleHistory');
-            const won = result.winner === userBetSide;
-            const winnerText = result.winner === 'left'
-                ? `🏆 ${leftClass} (Left) wins`
-                : `🏆 ${rightClass} (Right) wins`;
-
-            const resultDiv = document.createElement('div');
-            resultDiv.className = 'battle-result';
-            resultDiv.style.borderLeftColor = won ? 'var(--teal)' : 'var(--blood)';
-            resultDiv.innerHTML = `
-                <strong>Battle #${battleNum}</strong> &nbsp;·&nbsp;
-                ${winnerText}<br>
-                <span style="color:var(--text-dim);">
-                    Left attacks to slay Right: ${result.warriorAttacksToSlayMage} &nbsp;|&nbsp;
-                    Right attacks to slay Left: ${result.mageAttacksToSlayWarrior}
-                </span>
-            `;
-
-            if (graphDataUrl) {
-                const img = document.createElement('img');
-                img.src = graphDataUrl;
-                img.alt = 'Battle graph';
-                resultDiv.appendChild(img);
-            }
-
-            const helpContainer = document.createElement('div');
-            const helpButton = document.createElement('button');
-            helpButton.className = 'why-btn';
-            helpButton.textContent = '❓ Why did I win/lose?';
-
-            const helpText = document.createElement('div');
-            helpText.className = 'ai-text';
-            helpText.style.display = 'none';
-
-            helpButton.addEventListener('click', async () => {
-                helpButton.disabled = true;
-                helpText.style.display = 'block';
-                helpText.textContent = 'Loading explanation...';
-                try {
-                    const params = new URLSearchParams({
-                        leftHealthFormula, leftAttackFormula,
-                        rightHealthFormula, rightAttackFormula,
-                        userBetSide, winner: result.winner
-                    });
-                    const response = await fetch(`/AiResponse/?${params.toString()}`);
-                    const data = await response.json();
-                    helpText.textContent = data.explanation || 'No explanation returned.';
-                } catch (e) {
-                    helpText.textContent = 'Error getting explanation.';
-                    helpButton.disabled = false;
-                }
-            });
-
-            helpContainer.appendChild(helpButton);
-            helpContainer.appendChild(helpText);
-            resultDiv.appendChild(helpContainer);
-            history.insertBefore(resultDiv, history.firstChild);
-        }
-
-        function setButtonsDisabled(disabled) {
-            document.getElementById('betWarriorBtn').disabled = disabled;
-            document.getElementById('betMageBtn').disabled = disabled;
-            document.getElementById('betAmount').disabled = disabled;
-        }
-        function setBetMin() { document.getElementById('betAmount').value = 100; }
-        function setBetMax() { document.getElementById('betAmount').value = playerCurrency; }
-
-        async function runSimulation(userBetSide, bet) {
-            if (!currentBattle) return;
-            isSimulating = true;
-            setButtonsDisabled(true);
-
-            try { const f = document.getElementById('fightLoop'); f.currentTime = 0; f.play(); } catch(e) {}
-            try { const t = document.getElementById('thinkingLoop'); t.pause(); t.currentTime = 0; } catch(e) {}
-
-            for (let i = 0; i <= SIM_STEPS; i++) {
-                const n = Math.floor(i * HIDDEN_N / SIM_STEPS);
-                const res = simulateBattleAtN(currentBattle.left, currentBattle.right, n || 1);
-
-                graphData.nValues.push(n);
-                graphData.leftHealth.push(res.leftStats.health);
-                graphData.rightHealth.push(res.rightStats.health);
-                graphData.leftAttack.push(res.leftStats.attack);
-                graphData.rightAttack.push(res.rightStats.attack);
-                drawGraph();
-
-                document.getElementById('nDisplay').textContent =
-                    `n : ${n.toLocaleString()} / ${HIDDEN_N.toLocaleString()}`;
-
-                document.getElementById('health1Current').textContent = Math.round(res.leftStats.health).toLocaleString();
-                document.getElementById('attack1Current').textContent = Math.round(res.leftStats.attack).toLocaleString();
-                document.getElementById('health2Current').textContent = Math.round(res.rightStats.health).toLocaleString();
-                document.getElementById('attack2Current').textContent = Math.round(res.rightStats.attack).toLocaleString();
-                document.getElementById('leftHealthNow').textContent = Math.round(res.leftStats.health).toLocaleString();
-                document.getElementById('leftAttackNow').textContent = Math.round(res.leftStats.attack).toLocaleString();
-                document.getElementById('rightHealthNow').textContent = Math.round(res.rightStats.health).toLocaleString();
-                document.getElementById('rightAttackNow').textContent = Math.round(res.rightStats.attack).toLocaleString();
-
-                const lp = res.leftStats.health * res.leftStats.attack;
-                const rp = res.rightStats.health * res.rightStats.attack;
-                const leftShare = lp + rp > 0 ? lp / (lp + rp) : 0.5;
-                const pct = 10 + leftShare * 80;
-                document.getElementById('warriorBar').style.width = `${pct}%`;
-                document.getElementById('leftModelOverBar').style.left = `${pct / 2}%`;
-                document.getElementById('rightModelOverBar').style.left = `${100 - pct / 2}%`;
-
-                await new Promise(r => setTimeout(r, STEP_DELAY_MS));
-            }
-
-            const finalResult = simulateBattleFinal(currentBattle.left, currentBattle.right);
-            try { const f = document.getElementById('fightLoop'); f.pause(); f.currentTime = 0; } catch(e) {}
-
-            const graphDataUrl = document.getElementById('graphCanvas').toDataURL('image/png');
-            addBattleResult(finalResult, currentBattle.battleNumber,
-                currentBattle.left.className, currentBattle.right.className, graphDataUrl,
-                currentBattle.left.healthFormula, currentBattle.left.attackFormula,
-                currentBattle.right.healthFormula, currentBattle.right.attackFormula, userBetSide);
-
-            const won = finalResult.winner === userBetSide;
-            playerCurrency = won ? playerCurrency + Math.floor(bet) : playerCurrency - bet;
-            document.getElementById('currency').textContent = playerCurrency.toLocaleString();
-            document.getElementById('betAmount').max = playerCurrency;
-
-            try { document.getElementById(won ? 'winSound' : 'loseSound').play(); } catch(e) {}
-
-            if (playerCurrency >= 10000) {
-                document.getElementById('gameScreen').classList.add('hidden');
-                document.getElementById('gameWon').classList.remove('hidden');
-                try { document.getElementById('gameWinSound').play(); } catch(e) {}
-                isSimulating = false; return;
-            } else if (playerCurrency <= 99) {
-                document.getElementById('gameScreen').classList.add('hidden');
-                document.getElementById('gameOver').classList.remove('hidden');
-                try { document.getElementById('gameOverSound').play(); } catch(e) {}
-                isSimulating = false; return;
-            }
-
-            currentBattle = generateBattle();
-            updateDisplay(currentBattle);
-            isSimulating = false;
-            setButtonsDisabled(false);
-            try { const t = document.getElementById('thinkingLoop'); t.currentTime = 0; t.play(); } catch(e) {}
-        }
-
-        function gamble(side) {
-            if (isSimulating) return;
-            const bet = parseInt(document.getElementById('betAmount').value);
-            if (bet < 100 || bet > playerCurrency) { alert('Bet must be between 100 and your current treasury!'); return; }
-            if (!currentBattle) { alert('No active battle!'); return; }
-            try { document.getElementById('betSound').play(); } catch(e) {}
-            try { const t = document.getElementById('thinkingLoop'); t.pause(); t.currentTime = 0; } catch(e) {}
-            runSimulation(side, bet);
-        }
-
-        function restartGame() {
-            playerCurrency = 500;
-            battleCount = 0;
-            currentBattle = null;
-            document.getElementById('battleHistory').innerHTML = '';
-            document.getElementById('gameScreen').classList.remove('hidden');
-            document.getElementById('gameOver').classList.add('hidden');
-            document.getElementById('gameWon').classList.add('hidden');
-            document.getElementById('currency').textContent = playerCurrency;
-            currentBattle = generateBattle();
-            updateDisplay(currentBattle);
-            setButtonsDisabled(false);
-            try { const t = document.getElementById('thinkingLoop'); t.currentTime = 0; t.play(); } catch(e) {}
-        }
-
-        window.onload = function() { restartGame(); };
-    </script>
-</body>
+        <script type="module" src="GFFC.js"></script>
+    </body>
 </html>
