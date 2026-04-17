@@ -27,7 +27,6 @@ jobs:
       run: npm test
 
     - name: Start the Express server in the background
-      if: env.OPENROUTER_API_KEY != ''
       run: npm start &
       env:
         PORT: 5000
