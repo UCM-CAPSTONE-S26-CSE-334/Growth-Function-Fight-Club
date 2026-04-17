@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Growth Function Fight Club</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="GFFC.css">
+
+        <script>
+            window.MathJax = {
+                tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+                svg: { fontCache: 'global' }
+            };
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" defer></script>
+    </head>
+    <body>
+        <div class="container">
+
+            <!-- HEADER -->
+            <div class="header">
+                <h1>Growth Function Fight Club</h1>
+                <div class="subtitle">Asymptotic Arena · Grand Tournament</div>
+            </div>
+
+            <!-- CURRENCY -->
+            <div id="currencyDisplay" class="currency-bar">
+                <span class="currency-coin">⚜️</span>
+                <span class="currency-label">Treasury</span>
+                <span class="currency-amount" id="currency">500</span>
+                <span class="currency-label">gold</span>
+            </div>
+
+            <!-- MAIN GAME SCREEN -->
+            <div id="gameScreen">
+                <div class="top-layout">
+
+                    <!-- TOP-LEFT: Combatants -->
+                    <div class="panel">
+                        <div class="panel-title">⚔ Combatants</div>
+                        <div class="panel-body">
+                            <div class="stats-grid">
+                                <!-- Left fighter -->
+                                <div id="char1" class="character">
+                                    <div id="char1Model" class="model">
+                                        <img id="char1Img" src="" alt="">
+                                    </div>
+                                    <div class="class-label" id="char1Class">Warrior</div>
+                                    <div class="stat-row hp">
+                                        <span class="stat-key">HP</span>
+                                        <span class="stat-formula" id="health1"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="health1Current">—</span></div>
+                                    <div class="stat-row atk">
+                                        <span class="stat-key">ATK</span>
+                                        <span class="stat-formula" id="attack1"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="attack1Current">—</span></div>
+                                </div>
+
+                                <div class="vs-divider">VS</div>
+
+                                <!-- Right fighter -->
+                                <div id="char2" class="character">
+                                    <div id="char2Model" class="model">
+                                        <img id="char2Img" src="" alt="">
+                                    </div>
+                                    <div class="class-label" id="char2Class">Mage</div>
+                                    <div class="stat-row hp">
+                                        <span class="stat-key">HP</span>
+                                        <span class="stat-formula" id="health2"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="health2Current">—</span></div>
+                                    <div class="stat-row atk">
+                                        <span class="stat-key">ATK</span>
+                                        <span class="stat-formula" id="attack2"></span>
+                                    </div>
+                                    <div class="current-value">n=∞ → <span id="attack2Current">—</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOP-RIGHT: Battle Simulation -->
+                    <div class="panel">
+                        <div class="panel-title">📊 Battle Simulation</div>
+                        <div class="panel-body" id="simulationPanelBody">
+                            <div id="nDisplay">n : 0 / 1,000,000,000</div>
+                            <div class="bar-wrapper">
+                                <div class="bar-container">
+                                    <div id="warriorBar" class="bar-fill" style="width:50%;"></div>
+                                    <div id="leftModelOverBar" class="bar-model">
+                                        <img id="leftModelOverImg" src="" alt="">
+                                    </div>
+                                    <div id="rightModelOverBar" class="bar-model">
+                                        <img id="rightModelOverImg" src="" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bar-labels">
+                                <span id="leftLabel">⬅ Left winning</span>
+                                <span id="rightLabel">Right winning ➡</span>
+                            </div>
+                            <div class="current-stats-row">
+                                <div>
+                                    <span class="stat-head">Left Power</span>
+                                    HP: <span id="leftHealthNow">—</span><br>
+                                    ATK: <span id="leftAttackNow">—</span>
+                                </div>
+                                <div style="text-align:right;">
+                                    <span class="stat-head" style="text-align:right; display:block;">Right Power</span>
+                                    HP: <span id="rightHealthNow">—</span><br>
+                                    ATK: <span id="rightAttackNow">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM-LEFT: Wager -->
+                    <div class="panel">
+                        <div class="panel-title">💰 Place Your Wager</div>
+                        <div class="bet-panel-body">
+                            <div class="bet-row">
+                                <span class="bet-label">Stake:</span>
+                                <div class="bet-row-inner">
+                                    <input type="number" id="betAmount" min="100" max="500" value="100">
+                                    <div class="quick-btns">
+                                        <button class="btn-secondary" type="button" onclick="setBetMin()">Min</button>
+                                        <button class="btn-secondary" type="button" onclick="setBetMax()">Max</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bet-action-row">
+                                <button class="btn-left" id="betWarriorBtn" onclick="gamble('left')">
+                                    ◀ Bet Left
+                                </button>
+                                <button class="btn-right" id="betMageBtn" onclick="gamble('right')">
+                                    Bet Right ▶
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM-RIGHT: Growth Curves -->
+                    <div class="panel" id="graphArea">
+                        <div class="panel-title">📈 Growth Curves</div>
+                        <div class="panel-body graph-panel-body">
+                            <canvas id="graphCanvas" width="800" height="160"></canvas>
+                            <div class="graph-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#4ecdc4;"></div>
+                                    <span>Left Health</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#ff6b6b;"></div>
+                                    <span>Right Health</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#1dd1a1;"></div>
+                                    <span>Left Attack</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#ff9f43;"></div>
+                                    <span>Right Attack</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FULL-WIDTH: Rules of Combat -->
+                <div class="panel" style="margin-top:14px;">
+                    <div class="panel-title">📜 Rules of Combat</div>
+                    <div class="panel-body">
+                        <div id="howToPlay">
+                            <strong>How to play</strong>
+                            Each fighter's health and attack are growth functions of n. As n grows to a huge hidden value, some functions dominate. For each battle, both sides' health and attack are computed at large n, then we simulate how many attacks each side needs to defeat the other. The winner needs fewer attacks to slay their opponent (extra damage breaks ties). Bet on the side whose growth functions will be larger at very large n.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BATTLE HISTORY -->
+                <div class="section-divider"><span>Battle Chronicle</span></div>
+                <div id="battleHistory"></div>
+            </div>
+
+            <!-- GAME OVER -->
+            <div id="gameOver" class="hidden game-over">
+                <div class="headline">💀 Defeated 💀</div>
+                <p class="end-message">Your treasury is empty. The arena claims another soul.</p>
+                <button class="btn-restart" onclick="restartGame()">⚔ Return to Arena</button>
+            </div>
+
+            <!-- GAME WON -->
+            <div id="gameWon" class="hidden game-won">
+                <div class="headline">👑 Champion 👑</div>
+                <p class="end-message">You have mastered the asymptotic arts. Glory is yours.</p>
+                <button class="btn-restart" onclick="restartGame()">⚔ Claim Another Victory</button>
+            </div>
+        </div>
+
+        <!-- Sound effects -->
+        <audio id="betSound" src="sounds/betSound.mp3" preload="auto"></audio>
+        <audio id="winSound" src="sounds/winSound.mp3" preload="auto"></audio>
+        <audio id="loseSound" src="sounds/loseSound.mp3" preload="auto"></audio>
+        <audio id="gameWinSound" src="sounds/gameWinSound.mp3" preload="auto"></audio>
+        <audio id="gameOverSound" src="sounds/gameOverSound.mp3" preload="auto"></audio>
+        <audio id="fightLoop" src="sounds/fightLoop.mp3" preload="auto" loop></audio>
+        <audio id="thinkingLoop" src="sounds/thinkingLoop.mp3" preload="auto" loop></audio>
+
+        <script type="module" src="GFFC.js"></script>
+    </body>
+</html>
