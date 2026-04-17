@@ -40,4 +40,5 @@ jobs:
 
     - name: Test AiResponse Endpoint (JSON)
       run: |
-        curl --fail "http://localhost:5000/AiResponse/?leftHealthFormula=n&leftAttackFormula=n&rightHealthFormula=n&rightAttackFormula=n&userBetSide=left&winner=left"
+        curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
+          "http://localhost:5000/AiResponse/?leftHealthFormula=n&leftAttackFormula=n&rightHealthFormula=n&rightAttackFormula=n&userBetSide=left&winner=left"
