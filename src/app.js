@@ -2,6 +2,7 @@ import express from 'express'
 import path, { dirname } from 'path'
 import { fileURLToPath } from 'url'
 import OpenAI from 'openai'
+import rateLimit from 'express-rate-limit'
 
 export const openai = new OpenAI({
   apiKey: process.env.OPENROUTER_API_KEY,
@@ -16,6 +17,14 @@ const app = express()
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
+const aiLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute window
+  max: 10, // 10 requests per window
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { explanation: 'Too many requests from this IP. Please wait a minute and try again.' }
+})
+
 app.use(express.json())
 app.use(express.static(path.join(__dirname, '../public')))
 
@@ -23,7 +32,7 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../public', 'GFFC.html'))
 })
 
-app.get('/AiResponse/', async (req, res) => {
+app.get('/AiResponse/', aiLimiter, async (req, res) => {
   try {
     const {
       leftHealthFormula, leftAttackFormula,

@@ -2,51 +2,138 @@
 
 # Growth Function Fight Club
 
-This is a game I made for players to learn about growth functions in a fun way. I made this game almost entirely with Ai, more specifically a mix of pro and free searches with Perplexity using the GPT-5.1 model. I also used deepai.org for the character images combined with remove.bg to remove the background from those characters. For the music I used pixabay.com for free sounds I picked.
+A math-based betting game where players learn asymptotic growth functions by wagering on arena battles between two randomly generated fighters. Each fighter's health and attack are mathematical growth functions of n — as n approaches a hidden billion-scale value, the dominant functions determine who wins. The game was built almost entirely with AI assistance using Perplexity (GPT-4.1), with character art from deepai.org (backgrounds removed via remove.bg) and sound effects from pixabay.com.
+
+**Play it live:** [growthfunctionfightclub.onrender.com](https://growthfunctionfightclub.onrender.com)
 
 </div>
 
-
 ## Overview
 
-Project details
+**Problem:** Students struggle to build intuition for asymptotic growth — memorizing big-O notation is not the same as understanding which functions dominate at scale.
+
+**Motivation:** By framing growth functions as fighter stats and letting players bet real (in-game) gold on outcomes, the game creates a feedback loop where correct asymptotic reasoning is rewarded and mistakes are explained by an AI tutor in plain language.
 
 ### Goals
 
-List main objectives, problems you aim to solve.
+- Give players hands-on intuition for how functions like n², n log(n), √n, and constants compare at large n
+- Reward correct asymptotic reasoning through a betting/currency system
+- Provide immediate post-round AI explanations so players learn from every outcome
+- Keep gameplay fun and replayable through randomized matchups and character variety
 
 ### Features
 
-- [x] Growth Functions
-- [x] Character Models
-- [X] gGame Win/Loss
-- [X] Betting
-- [X] Graphs
-- [X] Tug of War Adjacent Display
-- [X] Fun Immersive Sounds
-- [X] Ai Helper
+**Gameplay**
+- [x] Randomized fighter matchups — 10 character classes × 25 growth function formulas for HP and ATK
+- [x] Live battle simulation — animated tug-of-war bar sweeping from n=0 to n=1,000,000,000
+- [x] Betting system — wager 100–500 gold per round with Min/Max quick buttons, win/lose based on asymptotic outcome
+- [x] Game win/loss state — start with 500 gold; treasury hits 0 = game over, reach a high threshold = champion
+- [x] MathJax formula rendering — formulas displayed as proper math notation (e.g., n², √n, n log n)
+
+**AI Tutor**
+- [x] Post-round AI explanation via OpenRouter → Google Gemini — plain-language breakdown of which functions dominated and why the player's bet was right or wrong
+- [x] Rate limiting — 10 AI requests per minute per IP to prevent abuse
+
+**Polish**
+- [x] Immersive sound effects — betting sound, fight loop, win/lose/game-over/champion audio
+- [x] Character model images per class
+- [x] Share on X button on game-over and champion screens
 
 ### Software Stack / Technologies Used
 
-- Frontend: javascript/html/css
-- Backend: Node.js/Express.js/OpenRouter
+**Frontend**
+- HTML, CSS, JavaScript (ES modules)
+- MathJax 4 for formula rendering
+
+**Backend**
+- Node.js + Express 5 (ESM)
+- OpenRouter API → Google Gemini 3.1 Flash Lite (AI explanations)
+- `express-rate-limit` — IP-based rate limiting on the AI endpoint
+
+**Testing**
+- Jest 30 + Supertest — unit tests for game logic (`gameLogic.test.js`) and server routes (`app.test.js`)
+- `npm test` runs all tests; `npm run test_coverage` generates a coverage report
+
+**Hosting**
+- Deployed on Render at [growthfunctionfightclub.onrender.com](https://growthfunctionfightclub.onrender.com)
 
 ## Quickstart
 
-Summary for developers with links to setup, build, test instructions in wiki or docs.
+### Prerequisites
+
+- Node.js 20+
+- An [OpenRouter](https://openrouter.ai) API key
 
 ### Instructions
 
-1. Click "Use this template" on GitHub to create your private repository.
-2. Clone your repo locally.
-3. Fill in the metadata table above.
-4. Create an initial branch (e.g., `setup`), never commit directly to `main` (unless instructed).
-5. Open an Issue for each lab / feature before starting work.
-6. Use Pull Requests to merge changes (each PR should reference at least one Issue).
+1. Clone the repository and install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a `.env` file in the project root with your OpenRouter key:
+   ```
+   OPENROUTER_API_KEY=your_key_here
+   ```
+3. Start the server:
+   ```bash
+   npm start
+   ```
+4. Open `http://localhost:3000` in your browser.
+
+### Running Tests
+
+```bash
+npm test
+```
+
+Coverage report:
+```bash
+npm run test_coverage
+```
+
+### API Endpoints
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| `GET` | `/` | Serves the game HTML |
+| `GET` | `/AiResponse/` | Returns an AI-generated explanation of the round outcome |
+
+**`GET /AiResponse/` query parameters:**
+
+| Parameter | Description |
+|-----------|-------------|
+| `leftHealthFormula` | Growth formula string for left fighter HP |
+| `leftAttackFormula` | Growth formula string for left fighter ATK |
+| `rightHealthFormula` | Growth formula string for right fighter HP |
+| `rightAttackFormula` | Growth formula string for right fighter ATK |
+| `userBetSide` | `"left"` or `"right"` |
+| `winner` | `"left"` or `"right"` |
+
+The endpoint is rate-limited to 10 requests per minute per IP.
 
 ## Structure
 
-Include: what constitutes passing (e.g., all tests green, coverage threshold).
+```
+GFFC/
+├── src/
+│   ├── app.js          — Express app: static serving, GET /, GET /AiResponse/ with rate limiter
+│   ├── server.js       — HTTP server entry point
+│   └── app.test.js     — Supertest integration tests for server routes
+├── public/
+│   ├── GFFC.html       — Game UI: fighter panels, simulation bar, betting controls, end screens
+│   ├── GFFC.css        — All game styles (dark fantasy theme, Cinzel fonts, glow effects)
+│   ├── GFFC.js         — Game controller: battle generation, animation loop, UI updates, AI fetch
+│   ├── gameLogic.js    — Pure functions: growth formula evaluation, battle simulation, win/loss math
+│   ├── gameLogic.test.js — Jest unit tests for all gameLogic exports
+│   └── imgs/           — Character class images (Warrior, Mage, Rogue, Paladin, etc.)
+│   └── sounds/         — Audio files (betSound, fightLoop, winSound, loseSound, etc.)
+├── package.json
+└── .env                — OPENROUTER_API_KEY (not committed)
+```
+
+**Growth formulas available** (25 total): `n`, `2n`, `3n`, `n²`, `2n²`, `n³`, `0.5n²`, `√n`, `log n`, `n log n`, `1000`, `500`, `2000`, `1/n`, `1/√n`, `1/log n`, `500+n²`, `500+n³`, `1000+n`, `1000+2n`, `0.1n³`, `0.01n³`, `2^(log₂n)`, `2^(1.2 log₂n)`, `n^2.5`
+
+**Character classes** (10 total): Warrior, Mage, Rogue, Paladin, Archer, Necromancer, Monk, Berserker, Ranger, Assassin
 
 ## Coding & Collaboration Conventions
 
