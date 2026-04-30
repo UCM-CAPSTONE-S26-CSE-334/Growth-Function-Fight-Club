@@ -23,9 +23,28 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
+    # Installs Chromium and the system-level libraries it needs on Linux.
+    # Cached by the runner between runs because the browser version is tied
+    # to the @playwright/test package version in package-lock.json.
+    - name: Install Playwright browsers
+      run: npx playwright install chromium --with-deps
+
+    # ── Unit + integration tests ────────────────────────────────────────────
     - name: Run Jest tests
       run: npm test
 
+    # ── End-to-end tests ────────────────────────────────────────────────────
+    # Playwright starts and stops its own Express server on port 5000
+    # (reuseExistingServer: false in CI).  This step must run BEFORE the
+    # manual "npm start &" block below — if that server were already on
+    # port 5000, Playwright's webServer would fail to bind the port.
+    #
+    # No real OPENROUTER_API_KEY is needed: every /AiResponse/ request is
+    # intercepted by page.route() in the browser before it reaches the server.
+    - name: Run Playwright E2E tests
+      run: npm run e2e
+
+    # ── Smoke tests (curl) ──────────────────────────────────────────────────
     - name: Start the Express server in the background
       run: npm start &
       env:
@@ -42,3 +61,20 @@ jobs:
       run: |
         curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
           "http://localhost:5000/AiResponse/?leftHealthFormula=n&leftAttackFormula=n&rightHealthFormula=n&rightAttackFormula=n&userBetSide=left&winner=left"
+
+    # ── Performance benchmark ───────────────────────────────────────────────
+    # The script starts its own server on a random port (no conflict with the
+    # server already running on 5000 above).  It fires 8 real requests at the
+    # AI endpoint, so OPENROUTER_API_KEY is required.  Results are written to
+    # performance/results.json and uploaded as a build artifact so every CI
+    # run has a timestamped copy of the baseline numbers.
+    - name: Run performance benchmark
+      run: npm run perf
+      env:
+        OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+
+    - name: Upload performance results
+      uses: actions/upload-artifact@v4
+      with:
+        name: performance-results
+        path: performance/results.json

@@ -7,6 +7,14 @@ export default defineConfig({
   // so in practice tests finish in well under a second each.
   timeout: 30_000,
 
+  // list   → human-readable terminal output on every run
+  // html   → playwright-report/index.html, always written, never auto-opened
+  //          (open:'never' prevents Playwright from launching a browser tab in CI)
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+  ],
+
   use: {
     baseURL: 'http://localhost:5000',
   },
