@@ -100,6 +100,8 @@ npm run e2e:install
 npm run e2e
 ```
 
+After each run, an interactive HTML report is written to `playwright-report/index.html`. Open it in any browser to see per-test pass/fail status, timing, and screenshots of any failures — no extra command needed.
+
 See [E2ETESTS.md](E2ETESTS.md) for a full breakdown of what each test covers and the design decisions behind Playwright's fake-clock and route-mocking setup.
 
 **Performance benchmark:**
@@ -150,6 +152,8 @@ GFFC/
 ├── tests/
 │   └── e2e/
 │       └── gffc.spec.js    — Playwright E2E tests (15 tests across 7 suites)
+├── playwright-report/
+│   └── index.html          — Interactive HTML report, overwritten after every npm run e2e
 ├── performance/
 │   ├── benchmark.js        — autocannon benchmark script for both endpoints
 │   └── results.json        — Latest benchmark output (overwritten on each run)

@@ -14,6 +14,8 @@ npm run e2e
 npm run e2e:install
 ```
 
+After every run, Playwright writes an interactive HTML report to `playwright-report/index.html`. Open it in any browser to see per-test pass/fail status, individual timing, and screenshots of any failures. The file is overwritten on each run — no extra command is needed to generate it.
+
 ---
 
 ## Key Design Decisions
