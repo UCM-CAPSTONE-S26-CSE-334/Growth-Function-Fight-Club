@@ -6,7 +6,15 @@
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "start": "node src/server.js",
-    "test_coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+    "test_coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install chromium"
+  },
+  "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/tests/e2e/"
+    ]
   },
   "keywords": [],
   "author": "",
@@ -20,6 +28,7 @@
     "openai": "^6.25.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "jest": "^30.3.0",
     "supertest": "^7.2.2"
   }
