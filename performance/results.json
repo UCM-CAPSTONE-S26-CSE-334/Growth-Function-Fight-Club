@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-04-30T21:42:52.658Z",
+  "staticServing": {
+    "url": "GET /",
+    "connections": 10,
+    "durationSeconds": 5,
+    "totalRequests": 32928,
+    "reqPerSecAvg": 6586,
+    "reqPerSecMax": 7202,
+    "latencyMs": {
+      "avg": 1.15,
+      "p50": 1,
+      "p97_5": 2,
+      "p99": 3,
+      "max": 39
+    },
+    "errors": 0
+  },
+  "aiEndpoint": {
+    "url": "GET /AiResponse/",
+    "samples": 8,
+    "responseTimesMs": [
+      1821,
+      1747,
+      1782,
+      6344,
+      1976,
+      1492,
+      1937,
+      11615
+    ],
+    "latencyMs": {
+      "avg": 3589,
+      "min": 1492,
+      "max": 11615
+    },
+    "rateLimitPerMinute": 10,
+    "note": "Latency includes full round-trip to OpenRouter/Gemini API."
+  }
+}

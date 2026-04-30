@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "test_coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "e2e": "playwright test",
-    "e2e:install": "playwright install chromium"
+    "e2e:install": "playwright install chromium",
+    "perf": "node performance/benchmark.js"
   },
   "jest": {
     "testPathIgnorePatterns": [
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.59.1",
+    "autocannon": "^8.0.0",
     "jest": "^30.3.0",
     "supertest": "^7.2.2"
   }

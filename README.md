@@ -52,7 +52,9 @@ A math-based betting game where players learn asymptotic growth functions by wag
 
 **Testing**
 - Jest 30 + Supertest — unit tests for game logic (`gameLogic.test.js`) and server routes (`app.test.js`)
-- `npm test` runs all tests; `npm run test_coverage` generates a coverage report
+- Playwright — end-to-end tests covering all primary happy-path flows in a real Chromium browser (`tests/e2e/gffc.spec.js`)
+- autocannon — performance benchmarks for static serving throughput and AI endpoint latency (`performance/benchmark.js`)
+- `npm test` runs unit/integration tests; `npm run test_coverage` generates a coverage report; `npm run e2e` runs E2E tests; `npm run perf` runs the performance benchmark
 
 **Hosting**
 - Deployed on Render at [growthfunctionfightclub.onrender.com](https://growthfunctionfightclub.onrender.com)
@@ -78,18 +80,36 @@ A math-based betting game where players learn asymptotic growth functions by wag
    ```bash
    npm start
    ```
-4. Open `http://localhost:3000` in your browser.
+4. Open `http://localhost:5000` in your browser.
 
 ### Running Tests
 
+**Unit + integration tests:**
 ```bash
 npm test
 ```
 
-Coverage report:
+**Coverage report:**
 ```bash
 npm run test_coverage
 ```
+
+**End-to-end tests** (first-time setup downloads Chromium — only needed once):
+```bash
+npm run e2e:install
+npm run e2e
+```
+
+See [E2ETESTS.md](E2ETESTS.md) for a full breakdown of what each test covers and the design decisions behind Playwright's fake-clock and route-mocking setup.
+
+**Performance benchmark:**
+```bash
+npm run perf
+```
+
+Starts the server automatically, benchmarks both endpoints, prints results to the terminal, and saves them to `performance/results.json`. Requires `OPENROUTER_API_KEY` in `.env` since Benchmark 2 makes real AI calls.
+
+See [PERFORMANCETESTS.md](PERFORMANCETESTS.md) for methodology and established baselines.
 
 ### API Endpoints
 
@@ -116,19 +136,28 @@ The endpoint is rate-limited to 10 requests per minute per IP.
 ```
 GFFC/
 ├── src/
-│   ├── app.js          — Express app: static serving, GET /, GET /AiResponse/ with rate limiter
-│   ├── server.js       — HTTP server entry point
-│   └── app.test.js     — Supertest integration tests for server routes
+│   ├── app.js              — Express app: static serving, GET /, GET /AiResponse/ with rate limiter
+│   ├── server.js           — HTTP server entry point
+│   └── app.test.js         — Supertest integration tests for server routes
 ├── public/
-│   ├── GFFC.html       — Game UI: fighter panels, simulation bar, betting controls, end screens
-│   ├── GFFC.css        — All game styles (dark fantasy theme, Cinzel fonts, glow effects)
-│   ├── GFFC.js         — Game controller: battle generation, animation loop, UI updates, AI fetch
-│   ├── gameLogic.js    — Pure functions: growth formula evaluation, battle simulation, win/loss math
-│   ├── gameLogic.test.js — Jest unit tests for all gameLogic exports
-│   └── imgs/           — Character class images (Warrior, Mage, Rogue, Paladin, etc.)
-│   └── sounds/         — Audio files (betSound, fightLoop, winSound, loseSound, etc.)
+│   ├── GFFC.html           — Game UI: fighter panels, simulation bar, betting controls, end screens
+│   ├── GFFC.css            — All game styles (dark fantasy theme, Cinzel fonts, glow effects)
+│   ├── GFFC.js             — Game controller: battle generation, animation loop, UI updates, AI fetch
+│   ├── gameLogic.js        — Pure functions: growth formula evaluation, battle simulation, win/loss math
+│   ├── gameLogic.test.js   — Jest unit tests for all gameLogic exports
+│   └── imgs/               — Character class images (Warrior, Mage, Rogue, Paladin, etc.)
+│   └── sounds/             — Audio files (betSound, fightLoop, winSound, loseSound, etc.)
+├── tests/
+│   └── e2e/
+│       └── gffc.spec.js    — Playwright E2E tests (15 tests across 7 suites)
+├── performance/
+│   ├── benchmark.js        — autocannon benchmark script for both endpoints
+│   └── results.json        — Latest benchmark output (overwritten on each run)
+├── playwright.config.js    — Playwright config: Chromium, webServer auto-start, 30 s timeout
+├── E2ETESTS.md             — E2E test documentation: design decisions, suite breakdown
+├── PERFORMANCETESTS.md     — Performance test documentation: methodology and baselines
 ├── package.json
-└── .env                — OPENROUTER_API_KEY (not committed)
+└── .env                    — OPENROUTER_API_KEY (not committed)
 ```
 
 **Growth formulas available** (25 total): `n`, `2n`, `3n`, `n²`, `2n²`, `n³`, `0.5n²`, `√n`, `log n`, `n log n`, `1000`, `500`, `2000`, `1/n`, `1/√n`, `1/log n`, `500+n²`, `500+n³`, `1000+n`, `1000+2n`, `0.1n³`, `0.01n³`, `2^(log₂n)`, `2^(1.2 log₂n)`, `n^2.5`
